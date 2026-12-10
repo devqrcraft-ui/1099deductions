@@ -31,7 +31,7 @@
         "name": "How much SE tax does a DoorDash driver pay in Florida on $40,000?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "On $40,000 of business net profit, self-employment tax is approximately $5,652 under the standard 15.3% multiplied by 92.35% calculation. This is SE tax only; federal income tax may also apply. Florida has no individual income tax."
+          "text": "On $40,000 of business net profit, self-employment tax is approximately $5,652 under the standard calculation. This is SE tax only; federal income tax may also apply. Florida has no individual income tax."
         }
       },
       {
@@ -39,7 +39,7 @@
         "name": "Does Florida have a state income tax on DoorDash earnings?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. Florida is one of nine states with no state income tax. DoorDash drivers in Florida owe only federal self-employment tax and federal income tax — no Florida state income tax return is required."
+          "text": "No. Florida is one of nine states with no state income tax. DoorDash drivers in Florida owe only federal self-employment tax and federal income tax — no Florida state return is required."
         }
       },
       {
@@ -47,7 +47,7 @@
         "name": "What mileage deduction can Florida DoorDash drivers claim in 2026?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The IRS business standard mileage rate for 2026 is 72.5 cents per mile for January–June and 76 cents per mile for July–December. A driver with 10,000 qualified business miles may claim a $7,250–$7,600 business-mileage deduction; actual tax savings depend on the full return."
+          "text": "The IRS business standard mileage rate for 2026 is 72.5 cents per mile for January–June and 76 cents per mile for July–December. A driver with 10,000 qualified business miles may claim a $7,250–$7,600 business-mileage deduction; actual tax savings depend on the full return. See the IRS mileage-rate table."
         }
       },
       {
@@ -106,9 +106,9 @@
     "description": "Florida DoorDash drivers owe no state individual income tax, but federal SE and income tax may apply. Examples distinguish $40,000 net profit from gross receipts less mileage.",
     "url": "https://www.1099deductions.com/deductions/doordash-florida",
     "datePublished": "2026-01-01",
-    "dateModified": "2026-11-02",
-    "author":{"@type":"Organization","name":"the 1099Deductions Team","url":"https://1099deductions.com"},
-    "reviewedBy":{"@type":"Organization","name":"the 1099Deductions Team","url":"https://1099deductions.com"},
+    "dateModified": "2026-12-11",
+    "author":{"@type":"Organization","name":"the 1099Deductions Team","url":"https://www.1099deductions.com"},
+    "reviewedBy":{"@type":"Organization","name":"the 1099Deductions Team","url":"https://www.1099deductions.com"},
     "publisher": {
       "@type": "Organization",
       "name": "1099Deductions",
@@ -346,6 +346,31 @@
     </div>
   </section>
 
+  <!-- SAVE FIGURES -->
+  <section id="save-figures" style="background:rgba(184,146,74,0.06);border:1px solid rgba(184,146,74,0.25);border-radius:10px;padding:20px 24px;margin-bottom:32px">
+    <h3 style="margin:0 0 8px;font-size:16px;color:#D4AA66">Save these key figures</h3>
+    <p style="margin:0 0 12px;font-size:14px;color:rgba(200,216,236,0.85)">Copy the corrected $40,000 example, or add the next federal estimated-tax deadline to your calendar.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button type="button" onclick="copyFLFigures(this)" style="background:rgba(184,146,74,0.12);border:1px solid rgba(184,146,74,0.4);color:#D4AA66;font-weight:700;font-size:14px;padding:10px 18px;border-radius:8px;cursor:pointer">Copy key figures</button>
+      <button type="button" onclick="downloadFLCalendar()" style="background:rgba(184,146,74,0.12);border:1px solid rgba(184,146,74,0.4);color:#D4AA66;font-weight:700;font-size:14px;padding:10px 18px;border-radius:8px;cursor:pointer">Add Jan 15 deadline to calendar (.ics)</button>
+    </div>
+  </section>
+  <script>
+  function copyFLFigures(btn){
+    var t = 'DoorDash Florida taxes 2026 - key figures (checked 11 December 2026)\nFlorida: no personal state income tax (Florida Dept. of Revenue). Federal SE tax + income tax still apply.\nMileage 2026: 72.5c Jan-Jun, 76c Jul-Dec (qualified business miles only).\nExample: $40,000 gross - $7,250 mileage (10,000 mi at 72.5c) = $32,750 profit. SE tax $4,627 + federal income tax $2,867 (2026 single, before QBI/credits) = $7,494.\nNext federal estimated deadline: January 15, 2027 (Q4 2026).\nSource: https://www.1099deductions.com/deductions/doordash-florida/';
+    var done = function(){ if(btn){ var o = btn.textContent; btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = o; }, 2000); } };
+    var fallback = function(){ var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch(e) { if(btn){ btn.textContent = 'Copy failed'; } } ta.remove(); };
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, fallback); } else { fallback(); }
+  }
+  function downloadFLCalendar(){
+    var ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//1099Deductions//Estimated Tax//EN','BEGIN:VEVENT','UID:q4-2026-estimated-20270115@1099deductions.com','DTSTAMP:20261211T120000Z','DTSTART;VALUE=DATE:20270115','SUMMARY:Federal estimated tax due - Q4 2026 (Form 1040-ES)','DESCRIPTION:January 15, 2027 - Q4 2026 federal estimated tax payment due. Florida has no personal income tax or state estimated payment. IRS: https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes','BEGIN:VALARM','TRIGGER:-P7D','ACTION:DISPLAY','END:VALARM','BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], {type: 'text/calendar'}));
+    a.download = 'fl-estimated-tax-jan-2027.ics';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  </script>
+
   <!-- TOC -->
   <section id="toc">
     <div class="toc">
@@ -375,7 +400,7 @@
 
     <blockquote>
       <p>"Florida does not impose a personal income tax. Individuals are not required to file a Florida income tax return."</p>
-      <cite>— Florida Department of Revenue, 2026</cite>
+      <cite>— Florida Department of Revenue, <a href="https://floridarevenue.com/faq/Pages/FAQDetails.aspx?FAQID=1466" rel="noopener" target="_blank">“Do I have to file a personal income tax return in Florida?”</a> (Florida does not impose a personal income tax, so there are no filing requirements)</cite>
     </blockquote>
   </section>
 
@@ -453,8 +478,8 @@
           </tr>
           <tr>
             <td>Estimated federal income tax (before QBI and credits)</td>
-            <td>est.</td>
-            <td>$1,472</td>
+            <td>20% &times; $14,336</td>
+            <td>$2,867</td>
           </tr>
           <tr>
             <td>Florida state income tax</td>
@@ -464,7 +489,7 @@
           <tr class="total">
             <td>Illustrative federal + SE subtotal (before QBI and credits)</td>
             <td>SE tax + simplified federal income tax estimate; not total liability</td>
-            <td>$6,100</td>
+            <td>$7,494</td>
           </tr>
         </tbody>
       </table>
